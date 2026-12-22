@@ -18,8 +18,7 @@ COPY scripts scripts
 
 RUN yarn build
 
-#FROM openresty/openresty:latest
-FROM nginx:alpine
+FROM openresty/openresty:latest
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=builder /build/.vitepress/dist /dist
 
